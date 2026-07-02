@@ -20,7 +20,7 @@ export function useResetPassword(token: string) {
       });
       const data: ResponseType = await res.json();
       if ("success" in data && data.success === false) {
-        throw new Error(data.message);
+        throw new Error("message" in data ? data.message : "Validation failed");
       }
       return data;
     },

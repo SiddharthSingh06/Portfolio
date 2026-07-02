@@ -17,7 +17,7 @@ export function useForgetPassword() {
       const res = await api.auth["forgot-password"].$post({ json });
       const data: ResponseType = await res.json();
       if ("success" in data && data.success === false) {
-        throw new Error(data.message);
+        throw new Error("message" in data ? data.message : "Validation failed");
       }
       return data;
     },

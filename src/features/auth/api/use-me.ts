@@ -11,7 +11,7 @@ export function useMe(): UseQueryResult<
     queryFn: async () => {
       const res = await api.auth.me.$get();
       if (!res.ok) throw new Error("Failed to fetch account");
-      const data = await res.json();
+      const data = (await res.json()) as any;
       return data;
     },
   });

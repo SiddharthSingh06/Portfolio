@@ -14,7 +14,7 @@ export function useLogin() {
       if (!res.ok) {
         let message = `Request failed with status ${res.status}`;
         try {
-          const errData = await res.json();
+          const errData = (await res.json()) as any;
           message = errData.message || message;
         } catch {
           const text = await res.text();
@@ -25,8 +25,10 @@ export function useLogin() {
       const data = await res.json();
       return data;
     },
-    onSuccess: ({ message }) => {
-      toast.success(message);
+    onSuccess: (data) => {
+      if (data && "message" in data) {
+        toast.success(data.message);
+      }
     },
     onError: (err) => {
       console.error(err);

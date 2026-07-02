@@ -59,8 +59,10 @@ export default function LoginForm() {
     forgotPasswordMutation.mutate(
       { email },
       {
-        onSuccess: ({ message }) => {
-          toast.success(message);
+        onSuccess: (data) => {
+          if (data && "message" in data) {
+            toast.success(data.message);
+          }
         },
       }
     );

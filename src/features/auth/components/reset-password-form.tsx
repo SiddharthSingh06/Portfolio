@@ -38,8 +38,10 @@ export default function ResetPasswordForm({ token }: Props) {
   });
   const handleSubmit = (values: FormValues) => {
     resetMutation.mutate(values, {
-      onSuccess: ({ message }) => {
-        toast.success(message);
+      onSuccess: (data) => {
+        if (data && "message" in data) {
+          toast.success(data.message);
+        }
         router.push("/admin");
       }
     });

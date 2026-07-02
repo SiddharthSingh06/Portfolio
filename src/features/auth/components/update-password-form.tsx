@@ -36,8 +36,10 @@ export default function UpdatePasswordForm() {
   });
   const handleSubmit = (values: FormValues) => {
     updateMutation.mutate(values, {
-      onSuccess: ({ message }) => {
-        toast.success(message);
+      onSuccess: (data) => {
+        if (data && "message" in data) {
+          toast.success(data.message);
+        }
         router.push("/admin");
       }
     });

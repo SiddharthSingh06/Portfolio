@@ -14,7 +14,7 @@ export function useGetStackItem(
         param: { id }
       });
       if (!res.ok) throw new Error("Failed to fetch stack item");
-      const { data } = await res.json();
+      const { data } = (await res.json()) as any;
       return data;
     }
   });

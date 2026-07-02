@@ -14,7 +14,7 @@ export function useGetProject(
         param: { id },
       });
       if (!res.ok) throw new Error("Failed to fetch project");
-      const { data } = await res.json();
+      const { data } = (await res.json()) as any;
       return data;
     },
   });

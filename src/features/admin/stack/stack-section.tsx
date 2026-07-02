@@ -55,8 +55,8 @@ export default function StackSection() {
                       "project-item group cursor pt-5 leading-none transition-all md:group-hover/projects:opacity-30 md:hover:opacity-100!",
                       item.hide && "opacity-50 grayscale"
                     )}
-                    key={item._id}
-                    onClick={() => onOpenEdit(item._id)}
+                    key={item._id.toString()}
+                    onClick={() => onOpenEdit(item._id.toString())}
                   >
                     <div className="mx-auto w-25 h-25 flex items-center justify-center">
                       <Image

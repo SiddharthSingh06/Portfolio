@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://siddharth-singh.dev
+
+# Sitemaps
+Sitemap: https://siddharth-singh.dev/sitemap.xml
